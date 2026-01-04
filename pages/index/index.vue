@@ -3,31 +3,32 @@
 		<!-- Header Section -->
 		<view class="header-section">
 			<view class="header-nav">
-				<text class="nav-link">首页</text>
-				<text class="nav-link" @click="goPrivacy">隐私政策</text>
-				<text class="nav-link" @click="goTerms">服务条款</text>
-				<text class="nav-link" @click="goSupport">技术支持</text>
+				<text class="nav-link">{{t('home')}}</text>
+				<text class="nav-link" @click="goPrivacy">{{ t('privacy.pageTitle') }}</text>
+				<text class="nav-link" @click="goTerms">{{t('terms')}}</text>
+				<text class="nav-link" @click="goSupport">{{t('support')}}</text>
+				<LanguageSwitcher />
 			</view>
-			<view class="header-title">CrushCheck</view>
+			<view class="header-title">{{t('title')}}</view>
 		</view>
 
 		<!-- Content Section -->
 		<view class="content-section">
 			<view class="content-wrapper">
 				<view class="intro-text">
-					<text>基于AI算法的趣味社交测试工具，帮你慧眼识人，解锁多元社交乐趣</text>
+					<text>{{t('intro')}}</text>
 				</view>
 
 				<view class="section">
-					<text class="section-title">主要功能：</text>
+					<text class="section-title">{{t('features')}}</text>
 					<view class="features-list">
 						<view class="feature-item">
 							<text class="feature-bullet">1.</text>
-							<text class="feature-text">资料智能解析与渣度评估</text>
+							<text class="feature-text">{{t('feature1')}}</text>
 						</view>
 						<view class="feature-item">
 							<text class="feature-bullet">2.</text>
-							<text class="feature-text">答案之书暖心解惑</text>
+							<text class="feature-text">{{t('feature2')}}</text>
 						</view>
 						<!-- <view class="feature-item">
 							<text class="feature-bullet">鈥�</text>
@@ -45,9 +46,9 @@
 				</view>
 
 				<view class="section">
-					<text class="section-title">免责声明</text>
+					<text class="section-title">{{t('disclaimer')}}</text>
 					<view class="disclaimer-text">
-						<text>本软件所有功能均为趣味娱乐，不构成专业指导，结果仅供参考，风险自负。</text>
+						<text>{{t('disclaimerText')}}</text>
 					</view>
 				</view>
 			</view>
@@ -55,74 +56,67 @@
 	</view>
 </template>
 
-<script>
-export default {
-	data() {
-		return {
-		}
-	},
-	onLoad() {
-	},
-	methods: {
-		goPrivacy() {
-			uni.navigateTo({
+<script setup>
+import { useI18n } from 'vue-i18n'
+import LanguageSwitcher from '@/components/LanguageSwitcher.vue'
+const { t, locale } = useI18n()
+
+function goPrivacy() {
+	uni.navigateTo({
+		url: '/pages/privacy/privacy',
+		fail: (err) => {
+			console.error('跳转失败:', err);
+			uni.reLaunch({
 				url: '/pages/privacy/privacy',
-				fail: (err) => {
-					console.error('跳转失败:', err);
-					// 如果 navigateTo 失败，尝试使用 reLaunch
-					uni.reLaunch({
-						url: '/pages/privacy/privacy',
-						fail: (err2) => {
-							console.error('reLaunch 也失败:', err2);
-							uni.showToast({
-								title: '页面跳转失败，请检查 pages.json 配置',
-								icon: 'none',
-								duration: 3000
-							});
-						}
-					});
-				}
-			});
-		},
-		goTerms() {
-			uni.navigateTo({
-				url: '/pages/terms/terms',
-				fail: (err) => {
-					console.error('跳转失败:', err);
-					uni.reLaunch({
-						url: '/pages/terms/terms',
-						fail: (err2) => {
-							console.error('reLaunch 也失败:', err2);
-							uni.showToast({
-								title: '页面跳转失败，请检查 pages.json 配置',
-								icon: 'none',
-								duration: 3000
-							});
-						}
-					});
-				}
-			});
-		},
-		goSupport() {
-			uni.navigateTo({
-				url: '/pages/support/support',
-				fail: (err) => {
-					console.error('跳转失败:', err);
-					uni.reLaunch({
-						url: '/pages/support/support',
-						fail: (err2) => {
-							console.error('reLaunch 也失败:', err2);
-							uni.showToast({
-								title: '页面跳转失败，请检查 pages.json 配置',
-								icon: 'none',
-								duration: 3000
-							});
-						}
+				fail: (err2) => {
+					console.error('reLaunch 也失败:', err2);
+					uni.showToast({
+						title: '页面跳转失败，请检查 pages.json 配置',
+						icon: 'none',
+						duration: 3000
 					});
 				}
 			});
 		}
-	}
+	});
+}
+function goTerms() {
+	uni.navigateTo({
+		url: '/pages/terms/terms',
+		fail: (err) => {
+			console.error('跳转失败:', err);
+			uni.reLaunch({
+				url: '/pages/terms/terms',
+				fail: (err2) => {
+					console.error('reLaunch 也失败:', err2);
+					uni.showToast({
+						title: '页面跳转失败，请检查 pages.json 配置',
+						icon: 'none',
+						duration: 3000
+					});
+				}
+			});
+		}
+	});
+}
+function goSupport() {
+	uni.navigateTo({
+		url: '/pages/support/support',
+		fail: (err) => {
+			console.error('跳转失败:', err);
+			uni.reLaunch({
+				url: '/pages/support/support',
+				fail: (err2) => {
+					console.error('reLaunch 也失败:', err2);
+					uni.showToast({
+						title: '页面跳转失败，请检查 pages.json 配置',
+						icon: 'none',
+						duration: 3000
+					});
+				}
+			});
+		}
+	});
 }
 </script>
 

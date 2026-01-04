@@ -3,108 +3,110 @@
 		<!-- Header Section -->
 		<view class="header-section">
 			<view class="header-nav">
-				<text class="nav-link" @click="goHome">首页</text>
-				<text class="nav-link">隐私政策</text>
-				<text class="nav-link" @click="goTerms">服务条款</text>
-				<text class="nav-link" @click="goSupport">技术支持</text>
+				<text class="nav-link" @click="goHome">{{ t('home') }}</text>
+				<text class="nav-link">{{ t('privacy.pageTitle') }}</text>
+				<text class="nav-link" @click="goTerms">{{ t('terms') }}</text>
+				<text class="nav-link" @click="goSupport">{{ t('support') }}</text>
+				<LanguageSwitcher />
 			</view>
-			<view class="header-title">隐私政策</view>
+			<view class="header-title">{{ t('privacy.header') }}</view>
 		</view>
 
 		<!-- Content Section -->
 		<view class="content-section">
 			<view class="content-wrapper">
-				<text class="main-title">隐私政策</text>
-				
+				<text class="main-title">{{ t('privacy.pageTitle') }}</text>
 				<view class="intro-text">
-					<text>辽宁知了软件科技有限公司（以下简称"我们"）深知保护您隐私的重要性。本隐私政策说明了当您使用 CrushCheck 应用（"应用"、"软件"或"服务"）时，我们将收集您的哪些信息，以及如何使用、存储和保护这些信息。本政策适用于所有服务场景，包括截图上传、AI分析、报告存储和分享等。</text>
+					<text>{{ t('privacy.intro') }}</text>
 				</view>
 
 				<view class="section">
-					<text class="section-title">一、隐私政策适用范围</text>
+					<text class="section-title">{{ t('privacy.scopeTitle') }}</text>
 					<view class="section-content">
-						<text>本隐私政策适用于辽宁知了软件科技有限公司及其 CrushCheck 应用。本政策涵盖所有服务场景，包括但不限于：</text>
-						<text>• 截图上传</text>
-						<text>• AI分析</text>
-						<text>• 报告存储</text>
-						<text>• 信息分享</text>
-					</view>
-				</view>
-
-				<view class="section">
-					<text class="section-title">二、个人信息收集与使用</text>
-					<view class="section-content">
-						<text class="subsection-title">1. 必要信息收集</text>
-						<text>（1）账户信息：在您登录时，我们会获取您的昵称、头像等公开授权信息，用于创建账户和身份识别。</text>
-						<text>（2）上传截图：您上传的截图仅用于AI可信度指数分析，我们不会将截图用于其他用途。</text>
-					</view>
-					<view class="section-content">
-						<text class="subsection-title">2. 信息使用方式</text>
-						<text>（1）我们使用OCR技术提取截图中的文字内容，并运用图像识别技术分析截图内容。</text>
-						<text>（2）结合本地合规数据集，集生成分析结果。所有数据处理均在加密环境下进行。</text>
-						<text>（3）分析报告仅向您本人展示，不会向第三方披露。</text>
-					</view>
-					<view class="section-content">
-						<text class="subsection-title">3. 自动信息收集</text>
-						<text>在使用过程中，我们会自动收集技术信息，如操作系统版本、网络状态等，用于提升分析响应速度。此类数据不与您的个人身份信息关联。</text>
+						<text>{{ t('privacy.scopeContent') }}</text>
+						<view class="scope-list">
+							<text>• {{ t('privacy.scopeList[0]') }}</text>
+							<text>• {{ t('privacy.scopeList[1]') }}</text>
+							<text>• {{ t('privacy.scopeList[2]') }}</text>
+							<text>• {{ t('privacy.scopeList[3]') }}</text>
+						</view>
 					</view>
 				</view>
 
 				<view class="section">
-					<text class="section-title">三、信息存储与保护</text>
+					<text class="section-title">{{ t('privacy.collectTitle') }}</text>
 					<view class="section-content">
-						<text class="subsection-title">1. 云端加密存储</text>
-						<text>我们采用云端加密存储技术，您的分析报告及其他数据均经过哈希处理，采用端到端加密方式保存，符合《个人信息保护法》的要求。</text>
+						<text class="subsection-title">{{ t('privacy.collectNecessary') }}</text>
+						<text>{{ t('privacy.collectAccount') }}</text>
+						<text>{{ t('privacy.collectScreenshot') }}</text>
 					</view>
 					<view class="section-content">
-						<text class="subsection-title">2. 用户自主删除</text>
-						<text>您可以自主删除您的个人数据，删除后的数据无法恢复。</text>
+						<text class="subsection-title">{{ t('privacy.collectUsage') }}</text>
+						<text>{{ t('privacy.collectOCR') }}</text>
+						<text>{{ t('privacy.collectLocal') }}</text>
+						<text>{{ t('privacy.collectReport') }}</text>
 					</view>
 					<view class="section-content">
-						<text class="subsection-title">3. 严格安全体系</text>
-						<text>我们建立了严格的安全防护体系，禁止员工私自访问用户数据，防止信息泄露、篡改或丢失。</text>
-					</view>
-				</view>
-
-				<view class="section">
-					<text class="section-title">四、信息共享与披露</text>
-					<view class="section-content">
-						<text class="subsection-title">1. 不出售或出租</text>
-						<text>我们不会向第三方出售或出租您的用户信息。仅在以下情况下，我们可能会有限度地披露您的信息：</text>
-						<text>（1）获得您的明确授权；</text>
-						<text>（2）根据法律法规规定或应司法、行政机关依法要求；</text>
-						<text>（3）为保护我们的合法权益、用户安全或公共利益免受损害。</text>
+						<text class="subsection-title">{{ t('privacy.collectAuto') }}</text>
+						<text>{{ t('privacy.collectAutoText') }}</text>
 					</view>
 				</view>
 
 				<view class="section">
-					<text class="section-title">五、用户权利与操作方式</text>
+					<text class="section-title">{{ t('privacy.storeTitle') }}</text>
 					<view class="section-content">
-						<text class="subsection-title">1. 用户操作</text>
-						<text>您可以在"我的"页面查看您的个人账户信息、查询历史和分析报告，并可自主导出或删除相关数据。</text>
+						<text class="subsection-title">{{ t('privacy.storeCloud') }}</text>
+						<text>{{ t('privacy.storeCloudText') }}</text>
 					</view>
 					<view class="section-content">
-						<text class="subsection-title">2. 举报滥用</text>
-						<text>如发现个人信息被不当使用，您可通过官方渠道进行投诉或反馈，我们将在15个工作日内响应并处理。</text>
+						<text class="subsection-title">{{ t('privacy.storeDelete') }}</text>
+						<text>{{ t('privacy.storeDeleteText') }}</text>
 					</view>
-				</view>
-
-				<view class="section">
-					<text class="section-title">六、隐私政策更新</text>
 					<view class="section-content">
-						<text>我们可能会根据产品迭代或法律法规变化更新本隐私政策。更新后的政策将在应用内公开发布，公告期满后生效。如您继续使用我们的服务，即视为您接受更新后的政策。</text>
+						<text class="subsection-title">{{ t('privacy.storeSecurity') }}</text>
+						<text>{{ t('privacy.storeSecurityText') }}</text>
 					</view>
 				</view>
 
 				<view class="section">
-					<text class="section-title">七、联系我们</text>
+					<text class="section-title">{{ t('privacy.shareTitle') }}</text>
 					<view class="section-content">
-						<text>如果您对本隐私政策有任何疑问，请通过以下方式联系我们：</text>
-						<text>公司名称：辽宁知了科技有限责任公司</text>
-						<text>公司邮箱：yangborandesign@gmail.com</text>
-						<text>联系电话：15711514421</text>
-						<text>工作时间：周一至周五 9:00 - 18:00（国内时间）</text>
-						<text>响应时间：我们会在24-48小时内回复您的询问</text>
+						<text class="subsection-title">{{ t('privacy.shareNoSell') }}</text>
+						<text>{{ t('privacy.shareNoSellText') }}</text>
+						<text>{{ t('privacy.shareAuth') }}</text>
+						<text>{{ t('privacy.shareLaw') }}</text>
+						<text>{{ t('privacy.shareProtect') }}</text>
+					</view>
+				</view>
+
+				<view class="section">
+					<text class="section-title">{{ t('privacy.rightsTitle') }}</text>
+					<view class="section-content">
+						<text class="subsection-title">{{ t('privacy.rightsOperate') }}</text>
+						<text>{{ t('privacy.rightsOperateText') }}</text>
+					</view>
+					<view class="section-content">
+						<text class="subsection-title">{{ t('privacy.rightsReport') }}</text>
+						<text>{{ t('privacy.rightsReportText') }}</text>
+					</view>
+				</view>
+
+				<view class="section">
+					<text class="section-title">{{ t('privacy.updateTitle') }}</text>
+					<view class="section-content">
+						<text>{{ t('privacy.updateText') }}</text>
+					</view>
+				</view>
+
+				<view class="section">
+					<text class="section-title">{{ t('privacy.contactTitle') }}</text>
+					<view class="section-content">
+						<text>{{ t('privacy.contactText') }}</text>
+						<text>{{ t('privacy.contactCompany') }}</text>
+						<text>{{ t('privacy.contactEmail') }}</text>
+						<text>{{ t('privacy.contactPhone') }}</text>
+						<text>{{ t('privacy.contactWorktime') }}</text>
+						<text>{{ t('privacy.contactResponse') }}</text>
 					</view>
 				</view>
 			</view>
@@ -112,44 +114,67 @@
 	</view>
 </template>
 
-<script>
-export default {
-	data() {
-		return {
-			lastUpdated: '2024-01-01'
-		}
-	},
-	onLoad() {
-		const now = new Date();
-		this.lastUpdated = now.toISOString().split('T')[0];
-	},
-	methods: {
-		goHome() {
+<script setup>
+import { useI18n } from 'vue-i18n'
+import LanguageSwitcher from '@/components/LanguageSwitcher.vue'
+const { t, locale } = useI18n()
+
+function goHome() {
+	uni.navigateTo({
+		url: '/pages/index/index',
+		fail: (err) => {
+			console.error('跳转失败:', err);
 			uni.reLaunch({
-				url: '/pages/index/index'
-			});
-		},
-		goTerms() {
-			uni.navigateTo({
-				url: '/pages/terms/terms',
-				fail: () => {
-					uni.reLaunch({
-						url: '/pages/terms/terms'
-					});
-				}
-			});
-		},
-		goSupport() {
-			uni.navigateTo({
-				url: '/pages/support/support',
-				fail: () => {
-					uni.reLaunch({
-						url: '/pages/support/support'
+				url: '/pages/index/index',
+				fail: (err2) => {
+					console.error('reLaunch 也失败:', err2);
+					uni.showToast({
+						title: '页面跳转失败，请检查 pages.json 配置',
+						icon: 'none',
+						duration: 3000
 					});
 				}
 			});
 		}
-	}
+	});
+}
+function goTerms() {
+	uni.navigateTo({
+		url: '/pages/terms/terms',
+		fail: (err) => {
+			console.error('跳转失败:', err);
+			uni.reLaunch({
+				url: '/pages/terms/terms',
+				fail: (err2) => {
+					console.error('reLaunch 也失败:', err2);
+					uni.showToast({
+						title: '页面跳转失败，请检查 pages.json 配置',
+						icon: 'none',
+						duration: 3000
+					});
+				}
+			});
+		}
+	});
+}
+function goSupport() {
+	uni.navigateTo({
+		url: '/pages/support/support',
+		fail: (err) => {
+			console.error('跳转失败:', err);
+			uni.reLaunch({
+				url: '/pages/support/support',
+				fail: (err2) => {
+					console.error('reLaunch 也失败:', err2);
+					uni.showToast({
+						title: '页面跳转失败，请检查 pages.json 配置',
+						icon: 'none',
+						duration: 3000
+					});
+				}
+			});
+		}
+	});
 }
 </script>
 
@@ -311,6 +336,20 @@ export default {
 	margin-bottom: 20rpx !important;
 	color: #000000;
 	display: block;
+}
+
+.section-content .scope-list {
+  margin-top: 10rpx;
+  margin-left: 20rpx;
+}
+.section-content .scope-list text {
+  display: flex;
+  align-items: center;
+  font-size: 28rpx;
+  line-height: 2;
+  color: #333333;
+  margin-bottom: 8rpx;
+  padding-left: 10rpx;
 }
 
 /* Responsive adjustments */

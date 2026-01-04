@@ -3,122 +3,122 @@
 		<!-- Header Section -->
 		<view class="header-section">
 			<view class="header-nav">
-				<text class="nav-link" @click="goHome">首页</text>
-				<text class="nav-link" @click="goPrivacy">隐私政策</text>
-				<text class="nav-link" @click="goTerms">服务条款</text>
-				<text class="nav-link">技术支持</text>
-				
+				<text class="nav-link" @click="goHome">{{ t('home') }}</text>
+				<text class="nav-link" @click="goPrivacy">{{ t('privacy.pageTitle') }}</text>
+				<text class="nav-link" @click="goTerms">{{ t('terms') }}</text>
+				<text class="nav-link">{{ t('support') }}</text>
+				<LanguageSwitcher />
 			</view>
-			<view class="header-title">技术支持</view>
+			<view class="header-title">{{ t('supportPage.header') }}</view>
 		</view>
 
 		<!-- Content Section -->
 		<view class="content-section">
 			<view class="content-wrapper">
-				<text class="main-title">技术支持</text>
+				<text class="main-title">{{ t('supportPage.header') }}</text>
 				
 				<view class="intro-text">
-					<text>我们致力于为您提供最好的技术支持服务。如果您在使用 CrushCheck 应用时遇到任何问题，请查看以下常见问题解答或联系我们。</text>
+					<text>{{ t('supportPage.intro') }}</text>
 				</view>
 
 				<view class="section">
-					<text class="section-title">常见问题</text>
+					<text class="section-title">{{ t('supportPage.faqTitle') }}</text>
 					
 					<view class="faq-item">
-						<text class="faq-question">1. 如何使用资料智能解析功能？</text>
+						<text class="faq-question">{{ t('supportPage.faq1.q') }}</text>
 						<view class="faq-answer">
-							<text>打开 CrushCheck 应用，进入主页面，选择"资料智能解析"功能，上传您要分析的截图或图片，应用将自动进行AI分析并生成评估报告。</text>
+							<text>{{ t('supportPage.faq1.a') }}</text>
 						</view>
 					</view>
 
 					<view class="faq-item">
-						<text class="faq-question">2. 为什么上传图片后无法进行分析？</text>
+						<text class="faq-question">{{ t('supportPage.faq2.q') }}</text>
 						<view class="faq-answer">
-							<text>请确保：</text>
-							<text>• 图片格式正确（支持 JPG、PNG 等常见格式）</text>
-							<text>• 图片清晰可读</text>
-							<text>• 网络连接正常</text>
-							<text>• 应用已获得相册访问权限</text>
+							<text>{{ t('supportPage.faq2.a1') }}</text>
+							<text>{{ t('supportPage.faq2.a2') }}</text>
+							<text>{{ t('supportPage.faq2.a3') }}</text>
+							<text>{{ t('supportPage.faq2.a4') }}</text>
+							<text>{{ t('supportPage.faq2.a5') }}</text>
 						</view>
 					</view>
 
 					<view class="faq-item">
-						<text class="faq-question">3. 如何查看历史分析记录？</text>
+						<text class="faq-question">{{ t('supportPage.faq3.q') }}</text>
 						<view class="faq-answer">
-							<text>在应用主页面点击"我的"或"历史记录"选项，您可以查看所有过往的分析记录和报告。</text>
+							<text>{{ t('supportPage.faq3.a') }}</text>
 						</view>
 					</view>
 
 					<view class="faq-item">
-						<text class="faq-question">4. 应用支持哪些设备？</text>
+						<text class="faq-question">{{ t('supportPage.faq4.q') }}</text>
 						<view class="faq-answer">
-							<text>CrushCheck 目前支持 iOS 设备，需要 iOS 13.0 或更高版本。建议使用 iPhone 6s 或更新型号的设备以获得最佳体验。</text>
+							<text>{{ t('supportPage.faq4.a') }}</text>
 						</view>
 					</view>
 
 					<view class="faq-item">
-						<text class="faq-question">5. 数据会存储在哪里？</text>
+						<text class="faq-question">{{ t('supportPage.faq5.q') }}</text>
 						<view class="faq-answer">
-							<text>您的分析数据主要存储在您的设备上，部分数据可能会同步到 iCloud（如果启用）。我们不会将您的个人数据传输给第三方。有关详细信息，请参阅我们的隐私政策。</text>
+							<text>{{ t('supportPage.faq5.a') }}</text>
 						</view>
 					</view>
 
 					<view class="faq-item">
-						<text class="faq-question">6. 答案之书功能如何使用？</text>
+						<text class="faq-question">{{ t('supportPage.faq6.q') }}</text>
 						<view class="faq-answer">
-							<text>进入"答案之书"功能，输入您的问题或困惑，应用将为您提供暖心的解答和建议。此功能仅供娱乐参考，请理性看待结果。</text>
+							<text>{{ t('supportPage.faq6.a') }}</text>
 						</view>
 					</view>
 				</view>
 
 				<view class="section">
-					<text class="section-title">联系我们</text>
+					<text class="section-title">{{ t('supportPage.contactTitle') }}</text>
 					<view class="contact-info">
 						<view class="contact-item">
-							<text class="contact-label">电子邮件：</text>
-							<text class="contact-value">yangborandesign@gmail.com</text>
+							<text class="contact-label">{{ t('supportPage.contactEmailLabel') }}</text>
+							<text class="contact-value">{{ t('supportPage.contactEmailValue') }}</text>
 						</view>
 						<view class="contact-item">
-							<text class="contact-label">工作时间：</text>
-							<text class="contact-value">周一至周五：9:00 - 18:00（国内时间）</text>
+							<text class="contact-label">{{ t('supportPage.contactWorkLabel') }}</text>
+							<text class="contact-value">{{ t('supportPage.contactWorkValue') }}</text>
 						</view>
 						<view class="contact-item">
-							<text class="contact-label">响应时间：</text>
-							<text class="contact-value">我们会在24-48小时内回复您的询问</text>
+							<text class="contact-label">{{ t('supportPage.contactResponseLabel') }}</text>
+							<text class="contact-value">{{ t('supportPage.contactResponseValue') }}</text>
 						</view>
 					</view>
 				</view>
 
 				<view class="section">
-					<text class="section-title">故障排除</text>
+					<text class="section-title">{{ t('supportPage.troubleshootingTitle') }}</text>
 					<view class="troubleshooting-list">
 						<view class="troubleshooting-item">
-							<text class="troubleshooting-title">应用崩溃或无法启动</text>
-							<text>• 尝试重启应用</text>
-							<text>• 检查是否有应用更新</text>
-							<text>• 重启您的设备</text>
-							<text>• 如果问题持续，请卸载并重新安装应用</text>
+							<text class="troubleshooting-title">{{ t('supportPage.trouble1.title') }}</text>
+							<text>{{ t('supportPage.trouble1.a1') }}</text>
+							<text>{{ t('supportPage.trouble1.a2') }}</text>
+							<text>{{ t('supportPage.trouble1.a3') }}</text>
+							<text>{{ t('supportPage.trouble1.a4') }}</text>
 						</view>
 						<view class="troubleshooting-item">
-							<text class="troubleshooting-title">数据同步问题</text>
-							<text>• 检查网络连接</text>
-							<text>• 确保 iCloud 同步已启用</text>
-							<text>• 尝试手动刷新数据</text>
+							<text class="troubleshooting-title">{{ t('supportPage.trouble2.title') }}</text>
+							<text>{{ t('supportPage.trouble2.a1') }}</text>
+							<text>{{ t('supportPage.trouble2.a2') }}</text>
+							<text>{{ t('supportPage.trouble2.a3') }}</text>
 						</view>
 						<view class="troubleshooting-item">
-							<text class="troubleshooting-title">图片上传或分析失败</text>
-							<text>• 检查网络连接是否正常</text>
-							<text>• 确认图片格式和大小符合要求</text>
-							<text>• 检查应用是否已获得相册访问权限</text>
-							<text>• 尝试重新启动应用或重启设备</text>
+							<text class="troubleshooting-title">{{ t('supportPage.trouble3.title') }}</text>
+							<text>{{ t('supportPage.trouble3.a1') }}</text>
+							<text>{{ t('supportPage.trouble3.a2') }}</text>
+							<text>{{ t('supportPage.trouble3.a3') }}</text>
+							<text>{{ t('supportPage.trouble3.a4') }}</text>
 						</view>
 					</view>
 				</view>
 
 				<view class="section">
-					<text class="section-title">反馈和建议</text>
+					<text class="section-title">{{ t('supportPage.feedbackTitle') }}</text>
 					<view class="section-content">
-						<text>我们非常重视您的反馈和建议。如果您有任何想法或建议来改进 CrushCheck，请通过电子邮件联系我们。您的意见对我们非常重要！</text>
+						<text>{{ t('supportPage.feedbackContent') }}</text>
 					</view>
 				</view>
 			</view>
@@ -126,41 +126,29 @@
 	</view>
 </template>
 
-<script>
-export default {
-	data() {
-		return {
-		}
-	},
-	onLoad() {
-	},
-	methods: {
-		goHome() {
-			uni.reLaunch({
-				url: '/pages/index/index'
-			});
-		},
-		goPrivacy() {
-			uni.navigateTo({
-				url: '/pages/privacy/privacy',
-				fail: () => {
-					uni.reLaunch({
-						url: '/pages/privacy/privacy'
-					});
-				}
-			});
-		},
-		goTerms() {
-			uni.navigateTo({
-				url: '/pages/terms/terms',
-				fail: () => {
-					uni.reLaunch({
-						url: '/pages/terms/terms'
-					});
-				}
-			});
-		}
-	}
+<script setup>
+import { useI18n } from 'vue-i18n'
+import LanguageSwitcher from '@/components/LanguageSwitcher.vue'
+const { t, locale } = useI18n()
+
+function goHome() {
+  uni.reLaunch({ url: '/pages/index/index' })
+}
+function goPrivacy() {
+  uni.navigateTo({
+    url: '/pages/privacy/privacy',
+    fail: () => {
+      uni.reLaunch({ url: '/pages/privacy/privacy' })
+    }
+  })
+}
+function goTerms() {
+  uni.navigateTo({
+    url: '/pages/terms/terms',
+    fail: () => {
+      uni.reLaunch({ url: '/pages/terms/terms' })
+    }
+  })
 }
 </script>
 
